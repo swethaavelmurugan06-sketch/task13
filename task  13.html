@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thread & Tone </title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef2f3;
+            text-align: center;
+        }
+        h1 {
+            background-color: #333;
+            color: white;
+            padding: 15px;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .product {
+            background: white;
+            margin: 15px;
+            padding: 15px;
+            width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        button {
+            padding: 8px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: darkgreen;
+        }
+        #bill {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Thread & Tone</h1>
+
+<div class="container" id="productList"></div>
+
+<div id="bill">
+    <h2>🧾 Your Bill</h2>
+    <p id="cartItems">No items added</p>
+    <p id="totalAmount"></p>
+</div>
+
+<script>
+    // Product Data
+    let products = [
+        {name: "Shirt", price: 500},
+        {name: "Shoes", price: 1200},
+        {name: "Watch", price: 800},
+        {name: "Bag", price: 600}
+    ];
+
+    let cart = [];
+
+    // Loop to display products
+    function displayProducts() {
+        let output = "";
+
+        for (let i = 0; i < products.length; i++) {
+            output += `
+                <div class="product">
+                    <h3>${products[i].name}</h3>
+                    <p>Price: ₹${products[i].price}</p>
+                    <button onclick="addToCart(${i})">Add to Cart</button>
+                </div>
+            `;
+        }
+
+        document.getElementById("productList").innerHTML = output;
+    }
+
+    // Conditional + Logic
+    function addToCart(index) {
+        cart.push(products[index]);
+        updateBill();
+    }
+
+    function updateBill() {
+        let total = 0;
+        let items = "";
+
+        // Loop through cart
+        for (let i = 0; i < cart.length; i++) {
+            items += cart[i].name + " - ₹" + cart[i].price + "<br>";
+            total += cart[i].price;
+        }
+
+        // Conditional statement
+        if (cart.length === 0) {
+            document.getElementById("cartItems").innerHTML = "No items added";
+            document.getElementById("totalAmount").innerHTML = "";
+        } else {
+            document.getElementById("cartItems").innerHTML = items;
+
+            if (total > 2000) {
+                document.getElementById("totalAmount").innerHTML =
+                    "Total: ₹" + total + " (Discount Applied!)";
+            } else {
+                document.getElementById("totalAmount").innerHTML =
+                    "Total: ₹" + total;
+            }
+        }
+    }
+
+    // Initial call
+    displayProducts();
+</script>
+
+</body>
+</html>
